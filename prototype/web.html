@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信用社区AI赋能平台 - Web管理端</title>
+    <link rel="stylesheet" href="styles_gov.css">
+</head>
+<body>
+    <!-- Web管理端容器 -->
+    <div id="web-app">
+        
+        <!-- 侧边导航栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                            <rect x="4" y="4" width="40" height="40" rx="4" stroke-width="2" fill="none"/>
+                            <circle cx="24" cy="24" r="8" stroke-width="2"/>
+                            <path d="M12 12L36 36" stroke-width="2"/>
+                            <path d="M36 12L12 36" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>信用社区</h1>
+                        <p>AI赋能平台</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <!-- 快捷操作面板 -->
+                <div class="quick-actions-panel">
+                    <div class="quick-action-item" onclick="quickAction('voice')">
+                        <div class="quick-action-icon">🎙️</div>
+                        <span>语音记录</span>
+                        <div class="nav-shortcut">Ctrl+V</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('camera')">
+                        <div class="quick-action-icon">📷</div>
+                        <span>现场拍照</span>
+                        <div class="nav-shortcut">Ctrl+P</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('report')">
+                        <div class="quick-action-icon">📋</div>
+                        <span>快速报告</span>
+                        <div class="nav-shortcut">Ctrl+R</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('search')">
+                        <div class="quick-action-icon">🔍</div>
+                        <span>智能搜索</span>
+                        <div class="nav-shortcut">Ctrl+F</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('dashboard')">
+                        <div class="quick-action-icon">📊</div>
+                        <span>数据大屏</span>
+                        <div class="nav-shortcut">Ctrl+1</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('workspace')">
+                        <div class="quick-action-icon">💼</div>
+                        <span>工作台</span>
+                        <div class="nav-shortcut">Ctrl+3</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('settings')">
+                        <div class="quick-action-icon">⚙️</div>
+                        <span>系统设置</span>
+                        <div class="nav-shortcut">Ctrl+,</div>
+                    </div>
+                    <div class="quick-action-item" onclick="quickAction('help')">
+                        <div class="quick-action-icon">❓</div>
+                        <span>帮助中心</span>
+                        <div class="nav-shortcut">F1</div>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">数据监控</div>
+                    <ul class="nav-items">
+                        <li class="nav-item active" onclick="navigateToWeb('dashboard')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="3" width="7" height="7"/>
+                                    <rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">数据大屏</span>
+                            <div class="nav-shortcut">Ctrl+1</div>
+                            <div class="nav-badge">实时</div>
+                        </li>
+                        <li class="nav-item" onclick="navigateToWeb('analytics')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">数据分析</span>
+                            <div class="nav-shortcut">Ctrl+2</div>
+                            <div class="nav-menu" onclick="showAnalyticsSubMenu(event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">业务管理</div>
+                    <ul class="nav-items">
+                        <li class="nav-item" onclick="navigateToWeb('workspace')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">工作台</span>
+                            <div class="nav-shortcut">Ctrl+3</div>
+                            <div class="nav-badge">5</div>
+                        </li>
+                        <li class="nav-item" onclick="navigateToWeb('tickets')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">工单管理</span>
+                            <div class="nav-shortcut">Ctrl+4</div>
+                            <div class="nav-badge">14</div>
+                        </li>
+                        <li class="nav-item" onclick="navigateToWeb('inspections')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">巡查管理</span>
+                            <div class="nav-shortcut">Ctrl+5</div>
+                            <div class="nav-menu" onclick="showInspectionsSubMenu(event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">系统设置</div>
+                    <ul class="nav-items">
+                        <li class="nav-item" onclick="navigateToWeb('settings')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66L2.1 21.9"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">系统设置</span>
+                            <div class="nav-shortcut">Ctrl+,</div>
+                            <div class="nav-menu" onclick="showSettingsSubMenu(event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                        </li>
+                        <li class="nav-item" onclick="navigateToWeb('users')">
+                            <div class="nav-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                                </svg>
+                            </div>
+                            <span class="nav-label">用户管理</span>
+                            <div class="nav-shortcut">Ctrl+U</div>
+                            <div class="nav-menu" onclick="showUsersSubMenu(event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- 数据分析子菜单 -->
+            <div id="analytics-submenu" class="nav-submenu hidden">
+                <div class="submenu-item" onclick="navigateToWeb('trends')">📈 趋势分析</div>
+                <div class="submenu-item" onclick="navigateToWeb('comparison')">📊 对比分析</div>
+                <div class="submenu-item" onclick="navigateToWeb('predictions')">🔮 预测分析</div>
+                <div class="submenu-item" onclick="navigateToWeb('reports')">📋 报表导出</div>
+                <div class="submenu-item" onclick="navigateToWeb('charts')">📊 图表制作</div>
+                <div class="submenu-item" onclick="navigateToWeb('insights')">💡 智能洞察</div>
+                <div class="submenu-item" onclick="navigateToWeb('export')">📤 批量导出</div>
+                <div class="submenu-item" onclick="navigateToWeb('settings')">⚙️ 分析设置</div>
+            </div>
+
+            <!-- 巡查管理子菜单 -->
+            <div id="inspections-submenu" class="nav-submenu hidden">
+                <div class="submenu-item" onclick="navigateToWeb('routes')">🗺️ 巡查路线</div>
+                <div class="submenu-item" onclick="navigateToWeb('templates')">📄 模板管理</div>
+                <div class="submenu-item" onclick="navigateToWeb('history')">📚 历史记录</div>
+                <div class="submenu-item" onclick="navigateToWeb('quality')">⭐ 质量评估</div>
+                <div class="submenu-item" onclick="navigateToWeb('schedules')">📅 排班管理</div>
+                <div class="submenu-item" onclick="navigateToWeb('checkpoints')">📍 检查点</div>
+                <div class="submenu-item" onclick="navigateToWeb('reports')">📋 巡查报告</div>
+                <div class="submenu-item" onclick="navigateToWeb('stats')">📊 巡查统计</div>
+            </div>
+            
+            <!-- 用户管理子菜单 -->
+            <div id="users-submenu" class="nav-submenu hidden">
+                <div class="submenu-item" onclick="navigateToWeb('users-list')">👥 用户列表</div>
+                <div class="submenu-item" onclick="navigateToWeb('roles')">🎭 角色管理</div>
+                <div class="submenu-item" onclick="navigateToWeb('permissions')">🔒 权限设置</div>
+                <div class="submenu-item" onclick="navigateToWeb('teams')">👨‍👩‍👧‍👦 团队管理</div>
+                <div class="submenu-item" onclick="navigateToWeb('activity')">📊 活跃度统计</div>
+                <div class="submenu-item" onclick="navigateToWeb('performance')">⭐ 绩效评估</div>
+                <div class="submenu-item" onclick="navigateToWeb('training')">🎓 培训记录</div>
+                <div class="submenu-item" onclick="navigateToWeb('settings')">⚙️ 用户设置</div>
+            </div>
+            
+            <!-- 系统设置子菜单 -->
+            <div id="settings-submenu" class="nav-submenu hidden">
+                <div class="submenu-item" onclick="navigateToWeb('general')">⚙️ 通用设置</div>
+                <div class="submenu-item" onclick="navigateToWeb('security')">🔐 安全设置</div>
+                <div class="submenu-item" onclick="navigateToWeb('notifications')">🔔 通知设置</div>
+                <div class="submenu-item" onclick="navigateToWeb('appearance')">🎨 外观设置</div>
+                <div class="submenu-item" onclick="navigateToWeb('data')">💾 数据管理</div>
+                <div class="submenu-item" onclick="navigateToWeb('backup')">📦 备份恢复</div>
+                <div class="submenu-item" onclick="navigateToWeb('logs')">📋 系统日志</div>
+                <div class="submenu-item" onclick="navigateToWeb('api')">🔌 API设置</div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span>张</span>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name">张建国</div>
+                        <div class="user-role">社区管理员</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            
+            <!-- 数据大屏 -->
+            <div id="web-dashboard" class="web-page active">
+                <header class="page-header">
+                    <div class="header-left">
+                        <h1 class="page-title">数据监控大屏</h1>
+                        <p class="page-subtitle">实时展示社区运营数据</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="current-time" id="currentTime">2026-01-12 14:30:25</div>
+                        <div class="org-name">幸福街道办事处</div>
+                        <button class="refresh-btn" onclick="refreshDashboard()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                            </svg>
+                            刷新数据
+                        </button>
+                    </div>
+                </header>
+
+                <div class="dashboard-content">
+                    <!-- 核心指标卡片 -->
+                    <div class="metrics-grid">
+                        <div class="metric-card primary" onclick="showMetricDetails('tickets')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">今日工单</h3>
+                                <div class="metric-change positive">+12%</div>
+                            </div>
+                            <div class="metric-value">156</div>
+                            <div class="metric-subtitle">较昨日</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card success" onclick="showMetricDetails('completed')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">处理完成</h3>
+                                <div class="metric-change positive">+8%</div>
+                            </div>
+                            <div class="metric-value">142</div>
+                            <div class="metric-subtitle">完成率 91%</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card warning" onclick="showMetricDetails('pending')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">待处理</h3>
+                                <div class="metric-change negative">-3%</div>
+                            </div>
+                            <div class="metric-value">14</div>
+                            <div class="metric-subtitle">紧急 2 项</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card info" onclick="showMetricDetails('online')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">网格员在线</h3>
+                                <div class="metric-change positive">+5</div>
+                            </div>
+                            <div class="metric-value">32</div>
+                            <div class="metric-subtitle">在岗率 94%</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <!-- 新增指标卡片 -->
+                        <div class="metric-card secondary" onclick="showMetricDetails('voice')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">语音记录</h3>
+                                <div class="metric-change positive">+15%</div>
+                            </div>
+                            <div class="metric-value">87</div>
+                            <div class="metric-subtitle">今日新增</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card secondary" onclick="showMetricDetails('photos')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">现场照片</h3>
+                                <div class="metric-change positive">+20%</div>
+                            </div>
+                            <div class="metric-value">156</div>
+                            <div class="metric-subtitle">今日上传</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card secondary" onclick="showMetricDetails('locations')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">位置打卡</h3>
+                                <div class="metric-change positive">+10%</div>
+                            </div>
+                            <div class="metric-value">42</div>
+                            <div class="metric-subtitle">今日完成</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                        
+                        <div class="metric-card secondary" onclick="showMetricDetails('quality')">
+                            <div class="metric-header">
+                                <h3 class="metric-title">工作质量</h3>
+                                <div class="metric-change positive">+5%</div>
+                            </div>
+                            <div class="metric-value">4.8</div>
+                            <div class="metric-subtitle">平均评分</div>
+                            <div class="metric-tooltip">点击查看详情</div>
+                        </div>
+                    </div>
+
+                    <!-- 图表区域 -->
+                    <div class="charts-grid">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h3 class="chart-title">工单处理趋势</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-action active" onclick="changeChartPeriod('daily')">今日</button>
+                                    <button class="chart-action" onclick="changeChartPeriod('weekly')">本周</button>
+                                    <button class="chart-action" onclick="changeChartPeriod('monthly')">本月</button>
+                                    <button class="chart-export" onclick="exportChartData('trend')">导出</button>
+                                </div>
+                            </div>
+                            <div class="chart-content">
+                                <div class="chart-container" id="trendChart">
+                                    <div class="chart-bars interactive">
+                                        <div class="bar-container" onclick="showBarDetails(0)">
+                                            <div class="bar" style="height: 60%" data-value="156"></div>
+                                            <div class="bar-label">00-03</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(1)">
+                                            <div class="bar" style="height: 80%" data-value="208"></div>
+                                            <div class="bar-label">03-06</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(2)">
+                                            <div class="bar" style="height: 45%" data-value="117"></div>
+                                            <div class="bar-label">06-09</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(3)">
+                                            <div class="bar" style="height: 90%" data-value="234"></div>
+                                            <div class="bar-label">09-12</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(4)">
+                                            <div class="bar" style="height: 70%" data-value="182"></div>
+                                            <div class="bar-label">12-15</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(5)">
+                                            <div class="bar" style="height: 85%" data-value="221"></div>
+                                            <div class="bar-label">15-18</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(6)">
+                                            <div class="bar" style="height: 55%" data-value="143"></div>
+                                            <div class="bar-label">18-21</div>
+                                        </div>
+                                        <div class="bar-container" onclick="showBarDetails(7)">
+                                            <div class="bar" style="height: 75%" data-value="195"></div>
+                                            <div class="bar-label">21-24</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-axis">
+                                        <div class="y-axis">
+                                            <span>250</span>
+                                            <span>200</span>
+                                            <span>150</span>
+                                            <span>100</span>
+                                            <span>50</span>
+                                            <span>0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">今日总量</span>
+                                        <span class="stat-value">1,456</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">平均处理</span>
+                                        <span class="stat-value">182/小时</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">峰值时段</span>
+                                        <span class="stat-value">09-12</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">问题分类统计</h3>
+                                <button class="chart-export" onclick="exportChartData('category')">导出</button>
+                            </div>
+                            <div class="chart-content">
+                                <div class="chart-container" id="categoryChart">
+                                    <div class="pie-chart interactive">
+                                        <div class="pie-segment" 
+                                             style="--start: 0deg; --end: 120deg; --color: var(--color-primary)"
+                                             onclick="showCategoryDetails('安全隐患')"
+                                             data-category="安全隐患" data-value="33">
+                                        </div>
+                                        <div class="pie-segment" 
+                                             style="--start: 120deg; --end: 200deg; --color: var(--color-success)"
+                                             onclick="showCategoryDetails('环境卫生')"
+                                             data-category="环境卫生" data-value="22">
+                                        </div>
+                                        <div class="pie-segment" 
+                                             style="--start: 200deg; --end: 280deg; --color: var(--color-warning)"
+                                             onclick="showCategoryDetails('设施维修')"
+                                             data-category="设施维修" data-value="22">
+                                        </div>
+                                        <div class="pie-segment" 
+                                             style="--start: 280deg; --end: 360deg; --color: var(--color-error)"
+                                             onclick="showCategoryDetails('其他问题')"
+                                             data-category="其他问题" data-value="23">
+                                        </div>
+                                        <div class="pie-center">
+                                            <span class="total-value">100%</span>
+                                            <span class="total-label">问题分类</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item" onclick="highlightCategory('安全隐患')">
+                                        <div class="legend-color" style="background: var(--color-primary)"></div>
+                                        <span>安全隐患 (33%)</span>
+                                        <span class="legend-count">482</span>
+                                    </div>
+                                    <div class="legend-item" onclick="highlightCategory('环境卫生')">
+                                        <div class="legend-color" style="background: var(--color-success)"></div>
+                                        <span>环境卫生 (22%)</span>
+                                        <span class="legend-count">321</span>
+                                    </div>
+                                    <div class="legend-item" onclick="highlightCategory('设施维修')">
+                                        <div class="legend-color" style="background: var(--color-warning)"></div>
+                                        <span>设施维修 (22%)</span>
+                                        <span class="legend-count">321</span>
+                                    </div>
+                                    <div class="legend-item" onclick="highlightCategory('其他问题')">
+                                        <div class="legend-color" style="background: var(--color-error)"></div>
+                                        <span>其他问题 (23%)</span>
+                                        <span class="legend-count">332</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 新增热力图 -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">区域热力分布</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-action active" onclick="changeHeatmapType('density')">密度</button>
+                                    <button class="chart-action" onclick="changeHeatmapType('response')">响应</button>
+                                    <button class="chart-export" onclick="exportChartData('heatmap')">导出</button>
+                                </div>
+                            </div>
+                            <div class="chart-content">
+                                <div class="heatmap-container" id="heatmapChart">
+                                    <div class="heatmap-grid">
+                                        <div class="heatmap-cell high" onclick="showAreaDetails('幸福社区')" data-area="幸福社区" data-value="156">幸福社区</div>
+                                        <div class="heatmap-cell medium" onclick="showAreaDetails('建设路')" data-area="建设路" data-value="98">建设路</div>
+                                        <div class="heatmap-cell low" onclick="showAreaDetails('中山大道')" data-area="中山大道" data-value="45">中山大道</div>
+                                        <div class="heatmap-cell medium" onclick="showAreaDetails('和平路')" data-area="和平路" data-value="87">和平路</div>
+                                        <div class="heatmap-cell high" onclick="showAreaDetails('人民广场')" data-area="人民广场" data-value="134">人民广场</div>
+                                        <div class="heatmap-cell low" onclick="showAreaDetails('商业街')" data-area="商业街" data-value="32">商业街</div>
+                                    </div>
+                                    <div class="heatmap-legend">
+                                        <span class="legend-item">高密度</span>
+                                        <span class="legend-item">中密度</span>
+                                        <span class="legend-item">低密度</span>
+                                    </div>
+                                </div>
+                                <div class="heatmap-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">覆盖区域</span>
+                                        <span class="stat-value">6个</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">最高密度</span>
+                                        <span class="stat-value">幸福社区</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">平均密度</span>
+                                        <span class="stat-value">92.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 实时动态 -->
+                    <div class="activity-feed">
+                        <div class="activity-header">
+                            <h3 class="activity-title">📡 实时动态</h3>
+                            <div class="activity-status">
+                                <div class="status-indicator"></div>
+                                <span>实时更新中</span>
+                            </div>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">王师傅完成工单</div>
+                                    <div class="activity-desc">建设路15号消防检查 - 发现安全隐患已处理</div>
+                                    <div class="activity-time">2分钟前</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                        <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">语音记录识别</div>
+                                    <div class="activity-desc">李阿姨录入幸福社区环境卫生问题</div>
+                                    <div class="activity-time">5分钟前</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">新工单派发</div>
+                                    <div class="activity-desc">中山大道28号路灯损坏 - 已派给维修组</div>
+                                    <div class="activity-time">8分钟前</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工作台 -->
+            <div id="web-workspace" class="web-page">
+                <header class="page-header">
+                    <div class="header-left">
+                        <h1 class="page-title">工作台</h1>
+                        <p class="page-subtitle">任务管理和快捷操作中心</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-primary" onclick="showToast('创建新任务')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            创建任务
+                        </button>
+                    </div>
+                </header>
+
+                <div class="workspace-content">
+                    <div class="workspace-grid">
+                        <!-- 任务看板 -->
+                        <div class="task-board">
+                            <div class="board-header">
+                                <h3 class="board-title">任务看板</h3>
+                                <div class="board-actions">
+                                    <button class="board-action">🔍 筛选</button>
+                                    <button class="board-action">📊 视图</button>
+                                </div>
+                            </div>
+                            <div class="board-columns">
+                                <div class="board-column">
+                                    <div class="column-header">
+                                        <h4 class="column-title">待处理</h4>
+                                        <span class="column-count">8</span>
+                                    </div>
+                                    <div class="column-content">
+                                        <div class="task-card">
+                                            <div class="task-priority high"></div>
+                                            <h5 class="task-title">建设路15号消防检查</h5>
+                                            <p class="task-desc">检查消防设施完好情况，记录安全隐患</p>
+                                            <div class="task-meta">
+                                                <span class="task-assignee">张师傅</span>
+                                                <span class="task-time">10:00</span>
+                                            </div>
+                                            <div class="task-tags">
+                                                <span class="tag">安全隐患</span>
+                                                <span class="tag">紧急</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="task-card">
+                                            <div class="task-priority medium"></div>
+                                            <h5 class="task-title">社区环境巡查</h5>
+                                            <p class="task-desc">检查垃圾分类执行情况</p>
+                                            <div class="task-meta">
+                                                <span class="task-assignee">李阿姨</span>
+                                                <span class="task-time">14:00</span>
+                                            </div>
+                                            <div class="task-tags">
+                                                <span class="tag">环境卫生</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="board-column">
+                                    <div class="column-header">
+                                        <h4 class="column-title">进行中</h4>
+                                        <span class="column-count">5</span>
+                                    </div>
+                                    <div class="column-content">
+                                        <div class="task-card">
+                                            <div class="task-progress" style="width: 65%"></div>
+                                            <h5 class="task-title">居民投诉处理</h5>
+                                            <p class="task-desc">处理噪音扰民投诉，已联系相关住户</p>
+                                            <div class="task-meta">
+                                                <span class="task-assignee">王师傅</span>
+                                                <span class="task-time">进行中</span>
+                                            </div>
+                                            <div class="task-progress-text">65%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="board-column">
+                                    <div class="column-header">
+                                        <h4 class="column-title">已完成</h4>
+                                        <span class="column-count">12</span>
+                                    </div>
+                                    <div class="column-content">
+                                        <div class="task-card completed">
+                                            <div class="task-check">✓</div>
+                                            <h5 class="task-title">设施维修完成</h5>
+                                            <p class="task-desc">修复小区路灯3盏</p>
+                                            <div class="task-meta">
+                                                <span class="task-assignee">维修组</span>
+                                                <span class="task-time">已完成</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 快捷操作 -->
+                        <div class="quick-actions-panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">快捷操作</h3>
+                            </div>
+                            <div class="actions-grid">
+                                <button class="action-btn">
+                                    <div class="action-icon primary">🎙️</div>
+                                    <div class="action-label">语音记录</div>
+                                </button>
+                                <button class="action-btn">
+                                    <div class="action-icon success">📷</div>
+                                    <div class="action-label">现场拍照</div>
+                                </button>
+                                <button class="action-btn">
+                                    <div class="action-icon warning">📋</div>
+                                    <div class="action-label">创建工单</div>
+                                </button>
+                                <button class="action-btn">
+                                    <div class="action-icon info">📍</div>
+                                    <div class="action-label">签到打卡</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 通知公告 -->
+                        <div class="notifications-panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">通知公告</h3>
+                                <button class="panel-action">查看全部</button>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item">
+                                    <div class="notification-icon">📢</div>
+                                    <div class="notification-content">
+                                        <h4 class="notification-title">关于春节期间安全巡查的通知</h4>
+                                        <p class="notification-desc">请各网格员加强春节期间的安全巡查工作</p>
+                                        <span class="notification-time">2小时前</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="notification-item">
+                                    <div class="notification-icon">⚠️</div>
+                                    <div class="notification-content">
+                                        <h4 class="notification-title">系统维护通知</h4>
+                                        <p class="notification-desc">系统将于今晚22:00-24:00进行维护升级</p>
+                                        <span class="notification-time">1天前</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工单管理 -->
+            <div id="web-tickets" class="web-page">
+                <header class="page-header">
+                    <div class="header-left">
+                        <h1 class="page-title">工单管理</h1>
+                        <p class="page-subtitle">管理和跟踪所有工单</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索工单...">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <button class="btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            新建工单
+                        </button>
+                    </div>
+                </header>
+
+                <div class="tickets-content">
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <button class="filter-btn active">全部 (156)</button>
+                            <button class="filter-btn">待处理 (14)</button>
+                            <button class="filter-btn">进行中 (32)</button>
+                            <button class="filter-btn">已完成 (110)</button>
+                        </div>
+                        <div class="sort-group">
+                            <select class="sort-select">
+                                <option>按时间排序</option>
+                                <option>按优先级排序</option>
+                                <option>按状态排序</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tickets-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>工单编号</th>
+                                    <th>问题描述</th>
+                                    <th>位置</th>
+                                    <th>优先级</th>
+                                    <th>状态</th>
+                                    <th>负责人</th>
+                                    <th>创建时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#2026011201</td>
+                                    <td>建设路15号消防检查</td>
+                                    <td>建设路15号</td>
+                                    <td><span class="priority-badge high">高</span></td>
+                                    <td><span class="status-badge pending">待处理</span></td>
+                                    <td>张师傅</td>
+                                    <td>2026-01-12 09:30</td>
+                                    <td>
+                                        <button class="action-link">查看</button>
+                                        <button class="action-link">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2026011202</td>
+                                    <td>幸福社区垃圾分类宣传</td>
+                                    <td>幸福社区3号楼</td>
+                                    <td><span class="priority-badge medium">中</span></td>
+                                    <td><span class="status-badge processing">进行中</span></td>
+                                    <td>李阿姨</td>
+                                    <td>2026-01-12 08:15</td>
+                                    <td>
+                                        <button class="action-link">查看</button>
+                                        <button class="action-link">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2026011203</td>
+                                    <td>中山大道28号路灯维修</td>
+                                    <td>中山大道28号</td>
+                                    <td><span class="priority-badge low">低</span></td>
+                                    <td><span class="status-badge completed">已完成</span></td>
+                                    <td>维修组</td>
+                                    <td>2026-01-11 16:45</td>
+                                    <td>
+                                        <button class="action-link">查看</button>
+                                        <button class="action-link">归档</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="page-btn">上一页</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <button class="page-btn">5</button>
+                        <button class="page-btn">下一页</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Web端导航功能
+        function navigateToWeb(pageId) {
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('.web-page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // 显示目标页面
+            const targetPage = document.getElementById(`web-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // 更新导航状态
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // 快捷操作
+        function quickAction(action) {
+            const actions = {
+                'voice': '语音记录',
+                'camera': '现场拍照',
+                'report': '快速报告',
+                'search': '智能搜索',
+                'dashboard': '数据大屏',
+                'workspace': '工作台',
+                'settings': '系统设置',
+                'help': '帮助中心'
+            };
+            
+            const actionHandlers = {
+                'voice': () => {
+                    showToast('打开语音记录功能');
+                    // 实现语音记录功能
+                },
+                'camera': () => {
+                    showToast('打开相机功能');
+                    // 实现相机功能
+                },
+                'report': () => {
+                    showToast('打开快速报告功能');
+                    // 实现快速报告
+                },
+                'search': () => {
+                    showToast('打开智能搜索');
+                    const searchInput = document.querySelector('.search-box input');
+                    if (searchInput) {
+                        searchInput.focus();
+                    }
+                },
+                'dashboard': () => {
+                    navigateToWeb('dashboard');
+                    showToast('切换到数据大屏');
+                },
+                'workspace': () => {
+                    navigateToWeb('workspace');
+                    showToast('切换到工作台');
+                },
+                'settings': () => {
+                    navigateToWeb('settings');
+                    showToast('打开系统设置');
+                },
+                'help': () => {
+                    showContextHelp();
+                }
+            };
+            
+            if (actionHandlers[action]) {
+                actionHandlers[action]();
+            } else {
+                showToast(`打开${actions[action]}功能`);
+            }
+        }
+
+        // 子菜单功能
+        function showAnalyticsSubMenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('analytics-submenu');
+            toggleSubMenu(submenu, event.currentTarget);
+        }
+
+        function showInspectionsSubMenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('inspections-submenu');
+            toggleSubMenu(submenu, event.currentTarget);
+        }
+
+        function showUsersSubMenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('users-submenu');
+            toggleSubMenu(submenu, event.currentTarget);
+        }
+
+        function showSettingsSubMenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('settings-submenu');
+            toggleSubMenu(submenu, event.currentTarget);
+        }
+
+        function toggleSubMenu(submenu, trigger) {
+            // 隐藏所有子菜单
+            const allSubmenus = document.querySelectorAll('.nav-submenu');
+            allSubmenus.forEach(menu => menu.classList.add('hidden'));
+            
+            // 显示或隐藏当前子菜单
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                
+                // 定位子菜单
+                const rect = trigger.getBoundingClientRect();
+                submenu.style.top = `${rect.top}px`;
+                submenu.style.left = `${rect.right + 10}px`;
+                
+                // 防止子菜单超出屏幕
+                const submenuRect = submenu.getBoundingClientRect();
+                if (submenuRect.bottom > window.innerHeight) {
+                    submenu.style.top = `${window.innerHeight - submenuRect.height - 10}px`;
+                }
+                if (submenuRect.right > window.innerWidth) {
+                    submenu.style.left = `${rect.left - submenuRect.width - 10}px`;
+                }
+            } else {
+                submenu.classList.add('hidden');
+            }
+        }
+
+        // 点击其他地方隐藏子菜单
+        document.addEventListener('click', function() {
+            const submenus = document.querySelectorAll('.nav-submenu');
+            submenus.forEach(menu => menu.classList.add('hidden'));
+        });
+
+        // 刷新数据大屏
+        function refreshDashboard() {
+            showToast('数据刷新中...');
+            setTimeout(() => {
+                showToast('数据已更新');
+                // 模拟数据更新
+                updateDashboardMetrics();
+            }, 1000);
+        }
+
+        // 更新仪表板指标
+        function updateDashboardMetrics() {
+            const metrics = document.querySelectorAll('.metric-value');
+            if (metrics.length >= 4) {
+                // 模拟数据变化
+                const changes = [
+                    {min: 150, max: 180}, // 今日工单
+                    {min: 140, max: 160}, // 处理完成
+                    {min: 10, max: 20},   // 待处理
+                    {min: 30, max: 40}    // 网格员在线
+                ];
+                
+                metrics.forEach((metric, index) => {
+                    const current = parseInt(metric.textContent);
+                    const change = changes[index];
+                    const newValue = Math.floor(Math.random() * (change.max - change.min + 1)) + change.min;
+                    
+                    // 添加动画效果
+                    metric.style.transition = 'all 0.5s ease';
+                    metric.style.color = newValue > current ? '#34A853' : '#EA4335';
+                    
+                    setTimeout(() => {
+                        metric.textContent = newValue;
+                        setTimeout(() => {
+                            metric.style.color = '';
+                        }, 1000);
+                    }, 200);
+                });
+            }
+        }
+
+        // 快捷键功能
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + 数字键导航
+            if (e.ctrlKey && !e.altKey && !e.shiftKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        navigateToWeb('dashboard');
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        navigateToWeb('analytics');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        navigateToWeb('workspace');
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        navigateToWeb('tickets');
+                        break;
+                    case '5':
+                        e.preventDefault();
+                        navigateToWeb('inspections');
+                        break;
+                }
+            }
+            
+            // Ctrl + , 打开设置
+            if (e.ctrlKey && e.key === ',') {
+                e.preventDefault();
+                navigateToWeb('settings');
+            }
+            
+            // Ctrl + U 用户管理
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                navigateToWeb('users');
+            }
+            
+            // F1 帮助
+            if (e.key === 'F1') {
+                e.preventDefault();
+                showContextHelp();
+            }
+            
+            // ESC 关闭所有菜单
+            if (e.key === 'Escape') {
+                const submenus = document.querySelectorAll('.nav-submenu');
+                submenus.forEach(menu => menu.classList.add('hidden'));
+            }
+        });
+
+        // 上下文帮助功能
+        function showContextHelp() {
+            const currentPage = document.querySelector('.web-page.active');
+            if (currentPage) {
+                const pageId = currentPage.id;
+                const helpTexts = {
+                    'web-dashboard': '数据大屏显示实时运营指标和趋势图表，支持数据刷新和导出',
+                    'web-workspace': '工作台提供任务管理和快捷操作，支持看板式任务管理',
+                    'web-tickets': '工单管理支持多状态筛选和批量操作，可快速处理工单'
+                };
+                showToast(helpTexts[pageId] || '当前页面暂无帮助信息');
+            }
+        }
+
+        // 个性化设置
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            localStorage.setItem('webDarkMode', isDark);
+            showToast(isDark ? '已切换到暗色主题' : '已切换到亮色主题');
+        }
+
+        function toggleCompactView() {
+            document.body.classList.toggle('compact-view');
+            const isCompact = document.body.classList.contains('compact-view');
+            localStorage.setItem('webCompactView', isCompact);
+            showToast(isCompact ? '已切换到紧凑视图' : '已切换到标准视图');
+        }
+
+        // 数据统计工具
+        function showDataAnalysis(type) {
+            const tools = {
+                'report': '数据报表',
+                'export': '数据导出',
+                'chart': '图表分析',
+                'insight': '智能洞察'
+            };
+            showToast(`打开${tools[type]}工具`);
+        }
+
+        // 指标详情弹窗
+        function showMetricDetails(metricType) {
+            const details = {
+                'tickets': {
+                    title: '工单统计详情',
+                    data: {
+                        '今日新增': 156,
+                        '本周累计': 892,
+                        '本月累计': 3421,
+                        '平均处理时间': '2.3小时',
+                        '完成率': '91%',
+                        '紧急工单': 2
+                    }
+                },
+                'completed': {
+                    title: '完成情况分析',
+                    data: {
+                        '今日完成': 142,
+                        '超时完成': 8,
+                        '提前完成': 45,
+                        '平均评分': '4.8',
+                        '用户满意度': '96%',
+                        '重复工单率': '2%'
+                    }
+                },
+                'pending': {
+                    title: '待处理工单分析',
+                    data: {
+                        '待处理总数': 14,
+                        '紧急工单': 2,
+                        '即将超时': 3,
+                        '平均等待时间': '4.2小时',
+                        '最长等待': '12小时',
+                        '处理优先级': '高'
+                    }
+                },
+                'online': {
+                    title: '网格员在线统计',
+                    data: {
+                        '在线人数': 32,
+                        '总人数': 34,
+                        '在岗率': '94%',
+                        '活跃度': '92%',
+                        '平均工作时长': '6.8小时',
+                        '今日签到': 31
+                    }
+                }
+            };
+
+            const metric = details[metricType];
+            if (!metric) {
+                showToast('该指标暂无详细数据');
+                return;
+            }
+
+            // 创建详情弹窗
+            const modalHtml = `
+                <div class="metric-modal" id="metric-modal">
+                    <div class="modal-overlay" onclick="closeMetricModal()"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>${metric.title}</h3>
+                            <button class="modal-close" onclick="closeMetricModal()">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="metric-details">
+                                ${Object.entries(metric.data).map(([key, value]) => `
+                                    <div class="detail-item">
+                                        <span class="detail-label">${key}</span>
+                                        <span class="detail-value">${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="modal-actions">
+                                <button class="btn-secondary" onclick="exportMetricData('${metricType}')">导出数据</button>
+                                <button class="btn-primary" onclick="analyzeTrend('${metricType}')">趋势分析</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 移除现有弹窗
+            const existingModal = document.getElementById('metric-modal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            // 添加新弹窗
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        function closeMetricModal() {
+            const modal = document.getElementById('metric-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function exportMetricData(metricType) {
+            showToast(`正在导出${metricType}数据...`);
+            setTimeout(() => {
+                showToast('数据导出完成');
+                closeMetricModal();
+            }, 1500);
+        }
+
+        function analyzeTrend(metricType) {
+            showToast(`正在分析${metricType}趋势...`);
+            setTimeout(() => {
+                showToast('趋势分析完成');
+                closeMetricModal();
+            }, 2000);
+        }
+
+        // 高级数据分析功能
+        function createCustomReport() {
+            showToast('打开自定义报表生成器');
+            // 实现自定义报表功能
+        }
+
+        function compareMetrics() {
+            showToast('打开指标对比工具');
+            // 实现指标对比功能
+        }
+
+        function generatePredictions() {
+            showToast('生成预测分析报告');
+            // 实现预测分析功能
+        }
+
+        function exportAllData() {
+            showToast('开始导出所有数据...');
+            setTimeout(() => {
+                showToast('数据导出完成，共导出3.2MB数据');
+            }, 3000);
+        }
+
+        // 实时数据更新
+        function startRealTimeUpdates() {
+            // 每30秒更新一次数据
+            setInterval(() => {
+                updateDashboardData();
+            }, 30000);
+        }
+
+        function updateDashboardData() {
+            // 模拟实时数据更新
+            const metrics = document.querySelectorAll('.metric-value');
+            metrics.forEach(metric => {
+                const currentValue = parseInt(metric.textContent);
+                const change = Math.floor(Math.random() * 5) - 2; // -2到+2的变化
+                const newValue = Math.max(0, currentValue + change);
+                
+                // 添加动画效果
+                metric.style.transition = 'all 0.5s ease';
+                metric.style.color = change > 0 ? '#34A853' : change < 0 ? '#EA4335' : '';
+                
+                setTimeout(() => {
+                    metric.textContent = newValue;
+                    setTimeout(() => {
+                        metric.style.color = '';
+                    }, 1000);
+                }, 200);
+            });
+        }
+
+        // ===== 图表交互功能 =====
+        function changeChartPeriod(period) {
+            const buttons = document.querySelectorAll('.chart-action');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // 找到对应的按钮并激活
+            const targetBtn = Array.from(buttons).find(btn => 
+                btn.textContent.toLowerCase().includes(period)
+            );
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+            
+            // 模拟数据更新
+            updateChartData(period);
+            showToast(`已切换到${getPeriodName(period)}视图`);
+        }
+
+        function getPeriodName(period) {
+            const names = {
+                'daily': '今日',
+                'weekly': '本周',
+                'monthly': '本月'
+            };
+            return names[period] || period;
+        }
+
+        function updateChartData(period) {
+            // 模拟不同时间段的数据变化
+            const bars = document.querySelectorAll('.bar');
+            const stats = document.querySelectorAll('.chart-stats .stat-value');
+            
+            const periodData = {
+                'daily': { total: 1456, avg: 182, peak: '09-12' },
+                'weekly': { total: 10234, avg: 1462, peak: '周三' },
+                'monthly': { total: 43892, avg: 1463, peak: '第3周' }
+            };
+            
+            const data = periodData[period] || periodData['daily'];
+            
+            // 更新统计信息
+            if (stats.length >= 3) {
+                stats[0].textContent = data.total.toLocaleString();
+                stats[1].textContent = data.avg;
+                stats[2].textContent = data.peak;
+            }
+            
+            // 更新柱状图数据（模拟）
+            bars.forEach((bar, index) => {
+                const newHeight = Math.floor(Math.random() * 30) + 50; // 50-80%
+                setTimeout(() => {
+                    bar.style.height = `${newHeight}%`;
+                    const newValue = Math.floor(Math.random() * 100) + 150; // 150-250
+                    bar.dataset.value = newValue;
+                }, index * 100);
+            });
+        }
+
+        function showBarDetails(index) {
+            const bars = document.querySelectorAll('.bar');
+            if (bars[index]) {
+                const value = bars[index].dataset.value;
+                const label = bars[index].parentNode.querySelector('.bar-label').textContent;
+                
+                showToast(`${label}时段：${value}个工单`);
+                
+                // 高亮显示选中的柱子
+                bars.forEach(bar => bar.classList.remove('highlighted'));
+                bars[index].classList.add('highlighted');
+                
+                setTimeout(() => {
+                    bars[index].classList.remove('highlighted');
+                }, 2000);
+            }
+        }
+
+        function showCategoryDetails(category) {
+            const details = {
+                '安全隐患': {
+                    count: 482,
+                    trend: '+12%',
+                    avgTime: '2.3小时',
+                    completion: '89%'
+                },
+                '环境卫生': {
+                    count: 321,
+                    trend: '+8%',
+                    avgTime: '1.8小时',
+                    completion: '92%'
+                },
+                '设施维修': {
+                    count: 321,
+                    trend: '+5%',
+                    avgTime: '3.2小时',
+                    completion: '85%'
+                },
+                '其他问题': {
+                    count: 332,
+                    trend: '+3%',
+                    avgTime: '2.1小时',
+                    completion: '91%'
+                }
+            };
+            
+            const data = details[category];
+            if (data) {
+                const modalHtml = `
+                    <div class="category-modal" id="category-modal">
+                        <div class="modal-overlay" onclick="closeCategoryModal()"></div>
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>${category} - 详细分析</h3>
+                                <button class="modal-close" onclick="closeCategoryModal()">×</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="category-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">工单数量</span>
+                                        <span class="stat-value">${data.count}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">增长趋势</span>
+                                        <span class="stat-value ${data.trend.includes('+') ? 'positive' : 'negative'}">${data.trend}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">平均处理时间</span>
+                                        <span class="stat-value">${data.avgTime}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">完成率</span>
+                                        <span class="stat-value">${data.completion}</span>
+                                    </div>
+                                </div>
+                                <div class="modal-actions">
+                                    <button class="btn-primary" onclick="generateCategoryReport('${category}')">生成报告</button>
+                                    <button class="btn-secondary" onclick="exportCategoryData('${category}')">导出数据</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 移除现有弹窗
+                const existingModal = document.getElementById('category-modal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+                
+                // 添加新弹窗
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+            }
+        }
+
+        function closeCategoryModal() {
+            const modal = document.getElementById('category-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function highlightCategory(category) {
+            const segments = document.querySelectorAll('.pie-segment');
+            segments.forEach(segment => {
+                segment.classList.remove('highlighted');
+                if (segment.dataset.category === category) {
+                    segment.classList.add('highlighted');
+                }
+            });
+            
+            // 3秒后取消高亮
+            setTimeout(() => {
+                segments.forEach(segment => segment.classList.remove('highlighted'));
+            }, 3000);
+        }
+
+        function changeHeatmapType(type) {
+            const buttons = document.querySelectorAll('.chart-actions .chart-action');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // 激活对应按钮
+            const targetBtn = Array.from(buttons).find(btn => 
+                btn.textContent.toLowerCase().includes(type)
+            );
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+            
+            // 更新热力图数据
+            updateHeatmapData(type);
+            showToast(`已切换到${type === 'density' ? '密度' : '响应'}视图`);
+        }
+
+        function updateHeatmapData(type) {
+            const cells = document.querySelectorAll('.heatmap-cell');
+            
+            // 模拟不同类型的数据
+            const typeData = {
+                'density': ['高密度', '中密度', '低密度'],
+                'response': ['快速响应', '中等响应', '慢速响应']
+            };
+            
+            const classes = typeData[type] || typeData['density'];
+            
+            cells.forEach(cell => {
+                // 随机更新类别
+                const randomClass = classes[Math.floor(Math.random() * classes.length)].toLowerCase().replace(' ', '-');
+                cell.className = `heatmap-cell ${randomClass}`;
+                
+                // 更新数值
+                const newValue = Math.floor(Math.random() * 200) + 50;
+                cell.dataset.value = newValue;
+            });
+        }
+
+        function showAreaDetails(area) {
+            const details = {
+                '幸福社区': {
+                    density: '156',
+                    responseTime: '15分钟',
+                    satisfaction: '95%',
+                    gridMember: '张师傅'
+                },
+                '建设路': {
+                    density: '98',
+                    responseTime: '22分钟',
+                    satisfaction: '88%',
+                    gridMember: '李阿姨'
+                }
+                // 其他区域的数据...
+            };
+            
+            const data = details[area];
+            if (data) {
+                showToast(`${area}：工单密度 ${data.density}，平均响应时间 ${data.responseTime}`);
+            }
+        }
+
+        function exportChartData(chartType) {
+            const types = {
+                'trend': '工单趋势数据',
+                'category': '问题分类数据',
+                'heatmap': '区域热力数据'
+            };
+            
+            showToast(`正在导出${types[chartType]}...`);
+            
+            // 模拟导出过程
+            setTimeout(() => {
+                showToast(`${types[chartType]}导出完成`);
+            }, 1500);
+        }
+
+        function generateCategoryReport(category) {
+            showToast(`正在生成${category}分析报告...`);
+            
+            setTimeout(() => {
+                closeCategoryModal();
+                showToast(`${category}分析报告已生成`);
+            }, 2000);
+        }
+
+        function exportCategoryData(category) {
+            showToast(`正在导出${category}相关数据...`);
+            
+            setTimeout(() => {
+                closeCategoryModal();
+                showToast(`${category}数据导出完成`);
+            }, 1500);
+        }
+
+        // ===== 智能分析功能 =====
+        function performSmartAnalysis() {
+            showToast('正在执行智能分析...');
+            
+            setTimeout(() => {
+                const insights = generateSmartInsights();
+                showSmartAnalysisResults(insights);
+            }, 2500);
+        }
+
+        function generateSmartInsights() {
+            return [
+                {
+                    type: 'trend',
+                    title: '工单处理效率提升',
+                    content: '本周平均处理时间较上周缩短15%，建议继续保持',
+                    importance: 'high'
+                },
+                {
+                    type: 'warning',
+                    title: '安全隐患类工单增加',
+                    content: '安全隐患类工单本周增长12%，建议加强巡查',
+                    importance: 'medium'
+                },
+                {
+                    type: 'opportunity',
+                    title: '响应时间优化空间',
+                    content: '建设路区域响应时间较长，建议优化资源分配',
+                    importance: 'medium'
+                }
+            ];
+        }
+
+        function showSmartAnalysisResults(insights) {
+            const modalHtml = `
+                <div class="analysis-modal" id="analysis-modal">
+                    <div class="modal-overlay" onclick="closeAnalysisModal()"></div>
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3>💡 智能分析结果</h3>
+                            <button class="modal-close" onclick="closeAnalysisModal()">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="insights-list">
+                                ${insights.map(insight => `
+                                    <div class="insight-item ${insight.type} ${insight.importance}">
+                                        <div class="insight-icon">
+                                            ${insight.type === 'trend' ? '📈' : insight.type === 'warning' ? '⚠️' : '💡'}
+                                        </div>
+                                        <div class="insight-content">
+                                            <h4>${insight.title}</h4>
+                                            <p>${insight.content}</p>
+                                        </div>
+                                        <div class="insight-actions">
+                                            <button class="btn-small" onclick="takeAction('${insight.type}')">采取措施</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="modal-actions">
+                                <button class="btn-primary" onclick="generateAnalysisReport()">生成详细报告</button>
+                                <button class="btn-secondary" onclick="scheduleFollowUp()">安排跟进</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 移除现有弹窗
+            const existingModal = document.getElementById('analysis-modal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // 添加新弹窗
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        function closeAnalysisModal() {
+            const modal = document.getElementById('analysis-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function takeAction(actionType) {
+            const actions = {
+                'trend': '优化工单分配策略',
+                'warning': '加强安全隐患巡查',
+                'opportunity': '重新分配区域资源'
+            };
+            
+            showToast(`已启动：${actions[actionType]}`);
+        }
+
+        function generateAnalysisReport() {
+            showToast('正在生成详细分析报告...');
+            setTimeout(() => {
+                closeAnalysisModal();
+                showToast('分析报告已生成并发送');
+            }, 2000);
+        }
+
+        function scheduleFollowUp() {
+            showToast('已安排跟进会议');
+            closeAnalysisModal();
+        }
+
+        // 初始化设置
+        function initializeSettings() {
+            // 加载主题设置
+            if (localStorage.getItem('webDarkMode') === 'true') {
+                document.body.classList.add('dark-theme');
+            }
+            if (localStorage.getItem('webCompactView') === 'true') {
+                document.body.classList.add('compact-view');
+            }
+            
+            // 添加主题切换CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                .dark-theme {
+                    --color-bg-white: #1a1a1a;
+                    --color-text-primary: #ffffff;
+                    --color-text-secondary: #b0b0b0;
+                    --color-bg-gray: #2a2a2a;
+                    --color-bg-card: #2a2a2a;
+                    --color-border: #404040;
+                    --color-border-light: #333333;
+                }
+                
+                .compact-view .sidebar {
+                    width: 200px;
+                }
+                
+                .compact-view .main-content {
+                    margin-left: 200px;
+                }
+                
+                .compact-view .nav-label {
+                    font-size: 14px;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // 更新时间
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSettings();
+            updateTime();
+            setInterval(updateTime, 1000);
+        });
+    </script>
+</body>
+</html>
